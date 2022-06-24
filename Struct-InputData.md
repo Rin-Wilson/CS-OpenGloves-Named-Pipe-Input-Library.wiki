@@ -52,10 +52,16 @@ The range of trgValue is 0 -> 1 with 0 being not pressed at all and 1 being pres
 ## public InputData(float[] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)  
 
 quietly laughing to myself because this looks terrible in the docs.  
+```cs
+public InputData(float[] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)
+```
 basically to break this one down, this is where you input the properties directly as their types.  
 properties are explained above.
 ## public InputData(float[,] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)  
 again, these constructors genuinely look terrible in the docs but what can ya do.  
+```cs
+public InputData(float[,] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)  
+```
 this constructor is mostly the same as the first constructor. The only difference is that instead of a 1d array for flexion, this one takes a 2d array.  
   
 the 2d array is an array of 5 float arrays. each float array has 4 floats.  
@@ -68,7 +74,7 @@ each array represents a finger starting at the thumb, and each float represents 
 
 an example 2d array that could be passed to this contructor:
 ```cs
-float[,] flex = new float[5, 4]  
+float[,] flexion = new float[5, 4]  
             {  
                 { 0f, 0f, 0f, 0f }, //thumb
                 { 0f, 0f, 0f, 0f }, //index
@@ -77,3 +83,9 @@ float[,] flex = new float[5, 4]
                 { 0f, 0f, 0f, 0f }  //pinky
             };  
 ```
+## public InputData()  
+Next to the other contructors this one looks really damn tame.  
+```cs
+public InputData()  
+```
+this is the default constructor. It just sets all bool values to false and all float values to 0.

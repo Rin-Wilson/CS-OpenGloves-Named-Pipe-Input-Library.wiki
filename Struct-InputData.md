@@ -48,3 +48,32 @@ This is for if you want a dedicated calibrate button on your controller to calib
 ## float trgValue
 trgValue is a float that represents how far the trigger is pressed.  
 The range of trgValue is 0 -> 1 with 0 being not pressed at all and 1 being pressed all the way.
+# Constructors
+## public InputData(float[] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)  
+
+quietly laughing to myself because this looks terrible in the docs.  
+basically to break this one down, this is where you input the properties directly as their types.  
+properties are explained above.
+## public InputData(float[,] flexion, float[] splay, float joyX, float joyY, bool joyButton, bool trgButton, bool aButton, bool bButton, bool grab, bool pinch, bool menu, bool calibrate, float trgValue)  
+again, these constructors genuinely look terrible in the docs but what can ya do.  
+this constructor is mostly the same as the first constructor. The only difference is that instead of a 1d array for flexion, this one takes a 2d array.  
+  
+the 2d array is an array of 5 float arrays. each float array has 4 floats.  
+each array represents a finger starting at the thumb, and each float represents a joint in that finger
+* flexion[0] = thumb joints
+* flexion[1] = index finger joints
+* flexion[2] = middle finger joints
+* flexion[3] = ring finger joints
+* flexion[4] = pinky finger joints
+
+an example 2d array that could be passed to this contructor:
+```cs
+float[,] flex = new float[5, 4]  
+            {  
+                { 0f, 0f, 0f, 0f }, //thumb
+                { 0f, 0f, 0f, 0f }, //index
+                { 0f, 0f, 0f, 0f }, //middle
+                { 0f, 0f, 0f, 0f }, //ring
+                { 0f, 0f, 0f, 0f }  //pinky
+            };  
+```

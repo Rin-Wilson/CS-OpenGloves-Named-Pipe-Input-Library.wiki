@@ -1,7 +1,56 @@
 # Description
 This struct contains all of the finger, button, and linear inputs that will be sent to the driver.
 It's 120 bytes, as the driver requires.
+```cs
+[StructLayout(LayoutKind.Sequential)]
+public unsafe struct InputData
+{
+    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 20)]
+    public float[] flexion;
+    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 5)]
+    public float[] splay;
+    public float joyX;
+    public float joyY;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool joyButton;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool trgButton;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool aButton;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool bButton;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool grab;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool pinch;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool menu;
+    [MarshalAs(UnmanagedType.I1)]
+    public bool calibrate;
+    public float trgValue;
+}
+```
+Note that ever boolean has the attribute `[MarshalAs(UnmanagedType.I1)]`. this is required to make them C-style 1 byte booleans. it's necessary to do this as the driver expects exactly 120 bytes. without this attribute each boolean is 4 bytes, making the total 144. 
+with a 1 byte boolean, 0 is false, 1 is true. With a 4 byte boolean, 0 is false, and every other value is true.
 # Properties
+```cs
+public unsafe struct InputData
+{
+    public float[] flexion;
+    public float[] splay;
+    public float joyX;
+    public float joyY;
+    public bool joyButton;
+    public bool trgButton;
+    public bool aButton;
+    public bool bButton;
+    public bool grab;
+    public bool pinch;
+    public bool menu;
+    public bool calibrate;
+    public float trgValue;
+}
+```
 ## float[] flexion
 flexion is a 1d array of 20 floats. It represents the flex or bend of each finger joint.
 * flexion[0] - flexion[3] represents the thumb joints
